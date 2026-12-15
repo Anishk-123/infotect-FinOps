@@ -13,5 +13,12 @@ try:
 
     print("Cloud billing table created successfully!")
 
+    print("\nTABLE STRUCTURE")
+    result = connection.execute("""
+        DESCRIBE cloud_billing
+    """).fetchdf()
+
+    print(result)
+
 finally:
     connection.close()
